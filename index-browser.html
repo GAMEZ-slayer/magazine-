@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head>
+    <title>WILDLIFE - Browser Notes</title>
+    <link rel="stylesheet" type="text/css" href="index.css">
+</head>
+
+<body leftmargin="10" topmargin="10" marginwidth="10" marginheight="10">
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%" align="center">
+<tr>
+    <td>
+
+        <center>
+        <table border="0" cellpadding="5" cellspacing="0" width="100%">
+        <tr>
+            <td class="header-title-cell" align="center">
+                <nobr><span class="header-title"><b>WILDLIFE - DOCUMENTATION</b></span></nobr>
+            </td>
+        </tr>
+        <tr>
+            <td class="header-subtitle-cell" align="center">
+                <nobr><span class="header-subtitle">
+                    <b>Browser Compatibility Notes &middot; Cross-Browser Discrepancies &middot;</b>
+                </span></nobr>
+            </td>
+        </tr>
+        </table>
+        </center>
+        <spacer type="vertical" size="15">
+
+        <layer id="bg-layer" top="120" left="0" width="100%" height="600" bgcolor="#F5FFF5">
+        </layer>
+
+        <table border="0" cellpadding="20" cellspacing="0" width="100%">
+        <tr>
+            <td>
+                <span class="feature-heading">Historical Compatibility Analysis</span>
+                <br>
+                <span class="feature-byline"><i>A Study of Netscape Navigator Extensions vs. Internet Explorer Standards</i></span>
+                <hr size="2" color="#003300">
+                
+                <span class="feature-body">
+                    The 1990s Browser Wars led to competing proprietary implementations between Netscape Navigator and Microsoft Internet Explorer. This documentation outlines how each element functions across different rendering systems.
+                </span>
+                
+                <spacer type="vertical" size="15">
+
+                <table border="1" cellpadding="10" cellspacing="0" width="100%" bgcolor="#FFFFFF">
+                <tr bgcolor="#003300">
+                    <th><font color="#FFFFFF"><b>HTML Tag & Attributes</b></font></th>
+                    <th><font color="#FFFFFF"><b>Netscape Navigator Behavior</b></font></th>
+                    <th><font color="#FFFFFF"><b>Internet Explorer Behavior</b></font></th>
+                    <th><font color="#FFFFFF"><b>Modern CSS Fallback</b></font></th>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;body leftmargin topmargin marginwidth marginheight&gt;</b></td>
+                    <td>Recognizes <code>marginwidth</code> and <code>marginheight</code>. Ignores IE attributes.</td>
+                    <td>Recognizes <code>leftmargin</code> and <code>topmargin</code>. Ignores Netscape attributes.</td>
+                    <td><code>body { margin: 10px; }</code></td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;center&gt;</b></td>
+                    <td>Supported as core HTML 3.2 presentation component.</td>
+                    <td>Supported as core HTML 3.2 presentation component.</td>
+                    <td><code>text-align: center;</code> or <code>margin: 0 auto;</code></td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;layer id top left width height bgcolor&gt;</b></td>
+                    <td>Supported fully in Netscape 4.x for complex positioned rendering stacks.</td>
+                    <td>Ignored completely. Content renders inline as if the tag does not exist.</td>
+                    <td><code>position: absolute; background-color: #F5FFF5;</code></td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;spacer type="vertical" size&gt;</b></td>
+                    <td>Inserts vertical structural space inline based on pixel values.</td>
+                    <td>Ignored completely. Requires workaround like transparent 1x1 spacer GIFs.</td>
+                    <td><code>margin-top</code> or <code>padding-top</code></td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;spacer type="horizontal" size&gt;</b></td>
+                    <td>Inserts horizontal spacing inline between content structures.</td>
+                    <td>Ignored completely. Traditional workaround was repeating <code>&amp;nbsp;</code>.</td>
+                    <td><code>margin-left</code> or <code>padding-left</code></td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;spacer type="block" width height align&gt;</b></td>
+                    <td>Creates a solid dimensional layout space with inline text-wrapping capabilities.</td>
+                    <td>Ignored completely. Text wrapping does not initiate around the missing block.</td>
+                    <td><code>float: left; width: 120px; height: 10px;</code></td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;blockquote&gt;</b></td>
+                    <td>Supported natively. Indents left and right boundaries uniformly.</td>
+                    <td>Supported natively. Indents left and right boundaries uniformly.</td>
+                    <td>Standard semantic tag; styling managed via <code>margin-left</code>.</td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;pre&gt;</b></td>
+                    <td>Supported natively. Preserves spacing, tabs, and layout breaks exactly as authored.</td>
+                    <td>Supported natively. Preserves spacing, tabs, and layout breaks exactly as authored.</td>
+                    <td>Standard structural tag; configured via <code>white-space: pre;</code>.</td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;nobr&gt;</b></td>
+                    <td>Forces all nested string parameters to lock into a single, continuous line.</td>
+                    <td>Forces all nested string parameters to lock into a single, continuous line.</td>
+                    <td><code>white-space: nowrap;</code></td>
+                </tr>
+                <tr valign="top">
+                    <td><b>&lt;wbr&gt;</b></td>
+                    <td>Acts as an optional soft-break anchor point inside <code>&lt;nobr&gt;</code> wrappers.</td>
+                    <td>Ignored completely in older versions. Line-breaks do not occur at the anchor point.</td>
+                    <td>Native behavior restored universally inside current W3C HTML5 structures.</td>
+                </tr>
+                </table>
+
+                <spacer type="vertical" size="20">
+
+                <span class="field-notes-heading">Preformatted Text Rendering Architecture</span>
+                <hr size="1" noshade color="#003300">
+                <blockquote>
+                    <span class="conservation-body">
+                        Below is an example of standard preformatted code blocks as rendered natively by your specified platform configurations:
+                    </span>
+                </blockquote>
+                
+                <pre class="field-notes-body">
+[SYSTEM LOG: ARCHIVAL DISPLAY CONFIGURATION]
+------------------------------------------------------
+Platform Target : Netscape Navigator v4.08 Enhanced
+Layout Engine   : Native Tables + Absolute Layers
+Font Treatment  : Fixed-Width System Monospace
+Spacing Control : Absolute Spacer Block Elements
+------------------------------------------------------
+STATUS: COMPATIBILITY REPORT COMPILED SUCCESSFULLY.
+                </pre>
+            </td>
+        </tr>
+        </table>
+
+        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr><td height="20"><font size="1">&nbsp;</font></td></tr>
+        </table>
+
+        <hr size="1" noshade color="#003300">
+        <center>
+        <table border="0" cellpadding="5" cellspacing="0" width="100%">
+        <tr>
+            <td align="left">
+                <span class="footer-copy">
+                    Copyright &copy; 1996 Wildlife Publishing Co. &middot; Documentation Desk
+                </span>
+            </td>
+            <td align="right">
+                <a href="index.html"><span class="footer-link">Back to Magazine Home</span></a>
+            </td>
+        </tr>
+        </table>
+        </center>
+        </td>
+</tr>
+</table>
+
+</body>
+</html>

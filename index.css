@@ -1,0 +1,115 @@
+/* =============================================
+   WILDLIFE — The Chronicle of Nature
+   Stylesheet
+   ============================================= */
+
+/* --- Full-page background fix --- */
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+/* --- Base & Body --- */
+body {
+  background-color: #FFFFFF;
+  color: #111111;
+}
+
+a:link    { color: #006600; }
+a:visited { color: #556B2F; }
+
+/* --- Header --- */
+.header-title-cell {
+  background-color: #003300;
+  text-align: center;
+}
+
+.header-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 3em;
+  color: #FFFFCC;
+  font-weight: bold;
+}
+
+.header-subtitle-cell {
+  background-color: #DDEDDD;
+  text-align: center;
+}
+
+.header-subtitle {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85em;
+  color: #003300;
+  font-weight: bold;
+}
+
+/* --- Field Notes (Column 1) --- */
+.field-notes-heading {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.2em;
+  color: #006600;
+  font-weight: bold;
+}
+
+.field-notes-body {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1em;
+}
+
+/* --- Main Feature (Column 2) --- */
+.feature-heading {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.5em;
+  color: #003300;
+  font-weight: bold;
+}
+
+.feature-byline {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75em;
+  font-style: italic;
+}
+
+.feature-body {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1em;
+}
+
+/* --- Conservation Box (Column 3) --- */
+.conservation-box {
+  border: 1px solid #CC9966;
+  background-color: #FFFFEE;
+  padding: 8px;
+  width: 100%;
+}
+
+.conservation-heading {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85em;
+  color: #663300;
+  font-weight: bold;
+}
+
+.conservation-body {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 0.85em;
+}
+
+/* --- Almanac (Column 3) --- */
+.almanac {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85em;
+}
+
+/* --- Footer --- */
+.footer-copy {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75em;
+}
+
+.footer-link {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75em;
+}
